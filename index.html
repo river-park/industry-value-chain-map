@@ -151,7 +151,7 @@ input{border:0;background:#fff;border-radius:99px;padding:8px 16px;width:250px;f
   <div role="group" aria-label="칸 색 기준" id="mets"><span class="l">칸 색 기준</span></div>
   <div><label for="q">기업 찾기</label><input id="q" type="search" list="ql" placeholder="예: NVIDIA"><datalist id="ql"></datalist></div>
   <div role="group" aria-label="산업 순서"><span class="l">산업 순서</span><button class="pill" data-o="def">기본</button><button class="pill" data-o="size">총 규모순</button></div>
-  <div><button class="pill" id="all"></button><button class="pill" id="prt">인쇄</button></div>
+  <div><button class="pill" id="all"></button></div>
  </div>
  <div class="key" id="key"></div>
  <div class="found" id="found" aria-live="polite" hidden></div>
@@ -169,7 +169,6 @@ input{border:0;background:#fff;border-radius:99px;padding:8px 16px;width:250px;f
   <div><label for="pq">기업 찾기</label><input id="pq" type="search" list="pl" placeholder="예: NVIDIA"><datalist id="pl"></datalist></div>
   <div><label for="pi">산업</label><select id="pi"></select></div>
   <div><button class="pill lgb" id="plg" data-pc="LG전자"></button></div>
-  <div><button class="pill" id="pprt">인쇄</button></div>
  </div>
  <div class="found" id="pf" aria-live="polite" hidden></div>
  <div class="sum" id="ps"></div>
@@ -182,7 +181,7 @@ input{border:0;background:#fff;border-radius:99px;padding:8px 16px;width:250px;f
 </div>
 
 <div id="kv" hidden>
- <div class="bar pbar"><div><label for="kq">기술·논문 찾기</label><input id="kq" type="search" placeholder="예: 배터리, 로봇, diffusion"></div><div><button class="pill" id="kprt">인쇄</button></div></div>
+ <div class="bar pbar"><div><label for="kq">기술·논문 찾기</label><input id="kq" type="search" placeholder="예: 배터리, 로봇, diffusion"></div></div>
  <div class="kn" id="kn" role="group" aria-label="산업 선택"></div>
  <div id="km" aria-live="polite"></div>
  <div class="note"><h2>읽는 방법과 출처</h2><ul>
@@ -195,7 +194,7 @@ input{border:0;background:#fff;border-radius:99px;padding:8px 16px;width:250px;f
 </div>
 
 <div id="iv" hidden>
- <div class="bar pbar"><div><label for="iq">기업·내용 찾기</label><input id="iq" type="search" placeholder="예: 삼성, 데이터센터, 미국"></div><div><button class="pill" id="iprt">인쇄</button></div></div>
+ <div class="bar pbar"><div><label for="iq">기업·내용 찾기</label><input id="iq" type="search" placeholder="예: 삼성, 데이터센터, 미국"></div></div>
  <div class="kn" id="in" role="group" aria-label="산업 선택"></div>
  <div id="im" aria-live="polite"></div>
  <div class="note"><h2>읽는 방법과 출처</h2><ul>
@@ -261,7 +260,6 @@ $('#q').addEventListener('input', e => { const v = e.target.value.trim().toLower
  const m = v && (es.find(([, x]) => [...x.names].some(n => n.toLowerCase() === v)) || (v.length > 1 && es.find(([, x]) => [...x.names].some(n => n.toLowerCase().startsWith(v)))) || (v.length > 1 && es.find(([, x]) => [...x.names].some(n => n.toLowerCase().includes(v)))));
  S.sel = m ? m[0] : null; draw(); if (v.length > 1 && !m) { $('#found').hidden = false; $('#found').innerHTML = '<span class="none">맵에 배치된 기업 중에 없습니다.</span>'; } });
 $('#all').onclick = () => { S.open = S.open.size === D.chains.length ? new Set() : new Set(D.chains.map(c => c.id)); draw(); };
-$('#prt').onclick = () => print();
 draw();
 
 const fg = (vb, body, t, d) => `<figure><svg viewBox="${vb}" aria-hidden="true">${body}</svg><figcaption><b>${t}</b>${d}</figcaption></figure>`;
@@ -589,7 +587,6 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-ki]'
 document.addEventListener('click', e => { const b = e.target.closest('[data-ks]'); if (b) $('#k-' + b.dataset.ks).scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); });
 $('#kq').addEventListener('input', e => { K.q = e.target.value.trim().toLowerCase(); kdraw(); });
 $('#k1').textContent = KA.filter(k => k.p.length < 2).length;
-$('#kprt').onclick = () => print();
 kdraw();
 
 const IV = {i:'*', q:''}, IA = D.chains.flatMap(c => c.v.k), ITY = D.ivt;
@@ -609,7 +606,6 @@ function idraw(){
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-vi]'); if (!b) return; const far = b.closest('#im'); IV.i = b.dataset.vi; IV.q = $('#iq').value = ''; idraw(); if (far) $('#in').scrollIntoView(); });
 $('#iq').addEventListener('input', e => { IV.q = e.target.value.trim().toLowerCase(); idraw(); });
-$('#iprt').onclick = () => print();
 idraw();
 
 const PT = {S:['공급·구매','#2348f0','#fff'],E:['합작·지분투자','#0d1626','#fff'],R:['공동개발','#ff7a2b','#0d1626'],L:['라이선스·제휴','#0b7d73','#fff'],A:['연합·표준','#8a3fc4','#fff']};
@@ -652,7 +648,6 @@ $('#pq').addEventListener('input', e => { const v = e.target.value.trim().toLowe
  if (v) Q.i = null; Q.c = v && (f(n => n === v) || (v.length > 1 && (f(n => n.startsWith(v)) || f(n => n.includes(v))))) || null; pdraw();
  if (v.length > 1 && !Q.c) { $('#pf').hidden = false; $('#pf').innerHTML = '<span class="none">협력 사례에 나온 기업 중에 없습니다.</span>'; } });
 $('#pi').onchange = e => { Q.i = e.target.value || null; Q.c = null; $('#pq').value = ''; pdraw(); };
-$('#pprt').onclick = () => print();
 addEventListener('hashchange', () => tab(Math.max(0, HS.indexOf(location.hash)), true));
 pdraw(); if (HS.indexOf(location.hash) > 0) tab(HS.indexOf(location.hash), true);
 </script>
