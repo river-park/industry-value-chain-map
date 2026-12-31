@@ -192,7 +192,7 @@ input{border:0;background:#fff;border-radius:99px;padding:8px 16px;width:250px;f
 </div>
 
 <div id="kv" hidden>
- <div class="bar pbar"><div><label for="kq">기술·논문 찾기</label><input id="kq" type="search" placeholder="예: 배터리, 로봇, diffusion"></div></div>
+ <div class="bar pbar"><div><label for="kq">기술·논문 찾기</label><input id="kq" type="search" list="kl" placeholder="예: 배터리, 로봇, diffusion"><datalist id="kl"></datalist></div></div>
  <div class="kn" id="kn" role="group" aria-label="산업 선택"></div>
  <div id="km" aria-live="polite"></div>
  <div class="note"><h2>읽는 방법과 출처</h2><ul>
@@ -206,7 +206,7 @@ input{border:0;background:#fff;border-radius:99px;padding:8px 16px;width:250px;f
 </div>
 
 <div id="iv" hidden>
- <div class="bar pbar"><div><label for="iq">기업·내용 찾기</label><input id="iq" type="search" placeholder="예: 삼성, 데이터센터, 미국"></div><label class="gvc"><input type="checkbox" id="ig">정부 투자만 보기</label></div>
+ <div class="bar pbar"><div><label for="iq">기업·내용 찾기</label><input id="iq" type="search" list="il" placeholder="예: 삼성, 데이터센터, 미국"><datalist id="il"></datalist></div><label class="gvc"><input type="checkbox" id="ig">정부 투자만 보기</label></div>
  <div class="kn" id="in" role="group" aria-label="산업 선택"></div>
  <div id="im" aria-live="polite"></div>
  <div class="note"><h2>읽는 방법과 출처</h2><ul>
@@ -220,7 +220,7 @@ input{border:0;background:#fff;border-radius:99px;padding:8px 16px;width:250px;f
 </div>
 
 <div id="sv" hidden>
- <div class="bar pbar"><div><label for="uq">기업·기술 찾기</label><input id="uq" type="search" placeholder="예: 휴머노이드, 한국, 핵융합"></div></div>
+ <div class="bar pbar"><div><label for="uq">기업·기술 찾기</label><input id="uq" type="search" list="ul" placeholder="예: 휴머노이드, 한국, 핵융합"><datalist id="ul"></datalist></div></div>
  <div class="kn" id="un" role="group" aria-label="산업 선택"></div>
  <div id="um" aria-live="polite"></div>
  <div class="note"><h2>읽는 방법과 출처</h2><ul>
@@ -628,6 +628,7 @@ const K = {i:D.chains[0].id, q:''};
 const KA = D.chains.flatMap(c => c.k.s.flat()), KT = KA.length, KC = KA.reduce((a, k) => a + k.p.length, 0);
 $('#kn').innerHTML = `<div><b>산업 선택</b><button class="pill" data-ki="">전체</button></div>` + [...new Set(D.chains.map(c => c.g))].map(g => `<div><b>${esc(g)}</b>${D.chains.filter(c => c.g === g).map(c => `<button class="pill" data-ki="${c.id}">${esc(c.n)}</button>`).join('')}</div>`).join('');
 const mk = s => { const h = esc(s); if (!K.q) return h; const i = s.toLowerCase().indexOf(K.q); return i < 0 ? h : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + K.q.length)) + '</mark>' + esc(s.slice(i + K.q.length)); };
+$('#kl').innerHTML = [...new Set(KA.map(k => k.n))].sort((a, b) => a.localeCompare(b, 'ko')).map(n => `<option value="${esc(n)}">`).join('');
 function kdraw(){
  document.querySelectorAll('[data-ki]').forEach(b => { const on = !K.q && (K.i || '') === b.dataset.ki; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
  let g = '';
@@ -652,6 +653,7 @@ const ihit = k => IV.g ? k.t === 'N' && (!IV.c || GC[IV.c].test(k.w)) : k.t !== 
 function idraw(){
  const KN = IV.g ? '정부 투자' : '기업 투자 계획';
  $('#igc').hidden = !IV.g;
+ const ik = IV.g + IV.c; if (IV.lk !== ik) { IV.lk = ik; $('#il').innerHTML = [...new Set(IA.filter(ihit).flatMap(k => k.w.split(', ')))].sort((a, b) => a.localeCompare(b, 'ko')).map(n => `<option value="${esc(n)}">`).join(''); }
  document.querySelectorAll('[data-gc]').forEach(b => { const on = IV.c === b.dataset.gc; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
  document.querySelectorAll('[data-vi]').forEach(b => { const on = !IV.q && IV.i === b.dataset.vi; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
  let g = '';
@@ -684,6 +686,7 @@ function udraw(){
   const hd = g !== c.g ? `<h2 class="pg">${esc(g = c.g)}</h2>` : '';
   return `${hd}<section class="iv" id="u-${c.id}"><h3>${esc(c.n)}</h3><p>${esc(c.u.t)}${c.u.s ? ` <a href="${esc(c.u.s[1])}" target="_blank" rel="noopener noreferrer">${esc(c.u.s[0])}</a>` : ''}</p><div class="ig" style="--g:${c.s.map((s, i) => R.some(k => k.i === i) ? 'minmax(0,1.7fr)' : 'minmax(0,1fr)').join(' ')}">${c.s.map((s, i) => { const L = R.filter(k => k.i === i); return `<div${L.length ? '' : ' class="e"'}><h4>${esc(s.n)}${L.length ? `<small>${L.length}곳</small>` : ''}</h4><div class="bd">${L.map(ucard).join('') || `<p class="nn">${UV.q || kr ? '해당 없음' : '실은 기업 없음'}</p>`}</div></div>`; }).join('')}</div></section>`; }).join('') || '<p class="lead">찾는 스타트업이 없습니다.</p>';
 }
+$('#ul').innerHTML = [...new Set(UA.map(k => k.w))].sort((a, b) => a.localeCompare(b, 'ko')).map(n => `<option value="${esc(n)}">`).join('');
 document.addEventListener('click', e => { const b = e.target.closest('[data-vu]'); if (!b) return; const far = b.closest('#um'); UV.i = b.dataset.vu; UV.q = $('#uq').value = ''; udraw(); if (far) $('#un').scrollIntoView(); });
 $('#uq').addEventListener('input', e => { UV.q = e.target.value.trim().toLowerCase(); udraw(); });
 udraw();
