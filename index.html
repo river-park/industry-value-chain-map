@@ -4746,10 +4746,10 @@ function dstage(r){ const [a, i0] = r.split('.'), i = +i0, c = CH[a], s = c.s[i]
  <div class="dk">${dnum('영업이익률', mgn(sc[1]), s.m ? '대표 기업 중간값' : `미국 업종 평균(${esc(D.sec[s.s][0])}), 참고값`)}${dnum('매출총이익률', mgn(sc[0]), s.m ? '대표 기업 중간값' : '미국 업종 평균, 참고값')}${dnum('기업 협력', P.length + '건', '이 단계가 들어간 사례')}${dnum('투자', V.length + '건', `기업 ${VC.length}건, 정부 ${VN.length}건`)}${dnum('스타트업', U.length + '곳', `한국 ${U.filter(KO).length}곳`)}</div>${NOTE}
  ${dsec('주요 기업', s.c.length, '곳', s.co.map(x => cbt(x.n)).join('') + (s.r ? `<p class="dz">상위 기업 근거: ${esc(s.r)}</p>` : `<p class="dz">공개 순위 근거가 없어 Claude가 고른 기업입니다.</p>`), '')}
  ${dsec('핵심 기술', c.k.s[i].length, '개', `<div class="dt2">${c.k.s[i].map((k, j) => `<div><button type="button" class="xt" data-xt="${a}.${i}.${j}">${esc(k.n)}</button>${esc(k.e)}<div class="lm"><b>한계</b> ${esc(k.l)}</div></div>`).join('')}</div>`, '')}
- ${dsec('기업 협력', P.length, '건', dls(P.map(k => dpa(k))), '실은 협력 사례가 없습니다.')}
  ${dsec('기업 투자', VC.length, '건', dls(VC.map(k => dva(k))), '실은 기업 투자 계획이 없습니다.')}
  ${dsec('정부·공공 투자', VN.length, '건', dls(VN.map(k => dva(k))), '실은 정부 투자가 없습니다.')}
- ${dsec('스타트업', U.length, '곳', dls(U.map(k => dua(k))), '실은 스타트업이 없습니다.')}`}; }
+ ${dsec('스타트업', U.length, '곳', dls(U.map(k => dua(k))), '실은 스타트업이 없습니다.')}
+ ${dsec('기업 협력', P.length, '건', dls(P.map(k => dpa(k))), '실은 협력 사례가 없습니다.')}`}; }
 function dco(n0){ const n = an(n0), at = all.filter(a => a.s.co.some(x => an(x.n) === n)), P = PA.filter(k => k.cs.some(x => an(x) === n)), V = IA.filter(k => vco(k).includes(n)), U = UA.filter(k => an(k.w) === n);
  const W = {}; P.forEach(k => new Set(k.cs.map(an).filter(x => x !== n)).forEach(x => W[x] = (W[x] || 0) + 1)); const pw = Object.entries(W).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
  const X = [...new Set([...U, ...V].flatMap(k => k.x || []))], M = [], seen = new Set();
@@ -4760,10 +4760,10 @@ function dco(n0){ const n = an(n0), at = all.filter(a => a.s.co.some(x => an(x.n
  ${GR.filter(g => an(g.co) === n).map(g => `<button type="button" class="pill gvl" data-vg="${g.id}">성장 전략 보기: ${esc(g.b)}</button>`).join('')}
  ${dsec('밸류체인 위치', at.length, '개 단계', `<div class="dp">${at.map(a => `<button type="button" class="ch" data-sg="${a.c.id}.${a.i}">${pst(a.c, a.i)}</button>`).join('')}</div>`, '맵의 주요 기업에는 들어 있지 않습니다.')}
  ${pw.length ? dsec('협력 상대', pw.length, '곳', pw.map(([x, q]) => cbt(x, q > 1 ? `<i>${q}건</i>` : '')).join(''), '') : ''}
- ${dsec('기업 협력', P.length, '건', dls(P.map(k => dpa(k, n))), '실은 협력 사례가 없습니다.')}
  ${dsec('투자 계획', V.length, '건', dls(V.map(k => dva(k, n))), '실은 투자 계획이 없습니다.')}
  ${U.length ? dsec('받은 투자', U.length, '건', dls(U.map(k => dua(k, n))), '') : ''}
- ${X.length ? dsec('이어진 핵심 기술', X.length, '개', `<div class="dp">${X.map(r => `<button type="button" class="xt" data-xt="${r}">${esc(xn(r).k.n)}</button>`).join('')}</div>`, '') : ''}`}; }
+ ${X.length ? dsec('이어진 핵심 기술', X.length, '개', `<div class="dp">${X.map(r => `<button type="button" class="xt" data-xt="${r}">${esc(xn(r).k.n)}</button>`).join('')}</div>`, '') : ''}
+ ${dsec('기업 협력', P.length, '건', dls(P.map(k => dpa(k, n))), '실은 협력 사례가 없습니다.')}`}; }
 function dins(a){ const c = CH[a], n = D.ins[a], ls = L => L.map(x => `<a href="${esc(x[1])}" target="_blank" rel="noopener noreferrer">${esc(x[0])}</a>`).join('');
  const box = (h, L, k) => `<section class="${k}"><h4>${h}</h4>${L.map(x => `<article><b>${esc(x[0])}</b>${esc(x[1])} ${ls(x[2])}${x[3] == null ? '' : `<br><button type="button" class="ch" data-sg="${a}.${x[3]}">관련 단계: ${esc(c.s[x[3]].n)}</button>`}</article>`).join('')}</section>`;
  return {k:'산업 시사점', t:c.n, d:'', b:`<p class="nt">${esc(n.t)}</p><div class="ng">${box('기회', n.o, 'op')}${box('위험', n.r, 'rk')}</div><div class="nw"><h4>지켜볼 신호</h4>${n.w.map(x => `<div><b>${esc(x[0])}</b><span><b>${esc(x[1])}</b>${esc(x[2])} ${ls(x[3])}</span></div>`).join('')}</div>`}; }
