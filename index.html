@@ -219,7 +219,7 @@ input{border:0;background:#fff;border-radius:99px;padding:8px 16px;width:250px;f
  <div class="eb">INDUSTRY VALUE CHAIN</div>
  <h1>산업 밸류체인 맵</h1>
  <p class="lead" id="lead"></p>
-<div class="tabs" role="tablist"><button role="tab" data-tb="0" aria-selected="true">밸류체인 맵</button><button role="tab" data-tb="5" aria-selected="false">성장 전략</button><button role="tab" data-tb="3" aria-selected="false">투자 계획</button><button role="tab" data-tb="4" aria-selected="false">스타트업</button><button role="tab" data-tb="1" aria-selected="false">기업 협력</button><button role="tab" data-tb="2" aria-selected="false">핵심 기술</button><button role="tab" data-tb="6" aria-selected="false">기술 상세</button></div><div id="mv">
+<div class="tabs" role="tablist"><button role="tab" data-tb="0" aria-selected="true">밸류체인</button><button role="tab" data-tb="5" aria-selected="false">성장 전략</button><button role="tab" data-tb="3" aria-selected="false">투자 계획</button><button role="tab" data-tb="4" aria-selected="false">스타트업</button><button role="tab" data-tb="1" aria-selected="false">기업 협력</button><button role="tab" data-tb="2" aria-selected="false">핵심 기술</button><button role="tab" data-tb="6" aria-selected="false">기술 상세</button></div><div id="mv">
  <div class="bar pbar"><div><label for="q">기업 찾기</label><input id="q" type="search" list="ql" placeholder="예: NVIDIA"><datalist id="ql"></datalist></div><label class="gvc"><input type="checkbox" id="mg">매출총이익률로 보기</label><label class="gvc"><input type="checkbox" id="mo">총 규모가 큰 순으로 보기</label></div>
  <div class="kn" id="mn" role="group" aria-label="산업 선택"></div>
  <div id="map" aria-live="polite"></div>
@@ -363,7 +363,7 @@ function draw(){ const sel = S.sel && IX[S.sel];
  $('#mn').querySelectorAll('[data-r]').forEach(b => { const on = !sel && !S.none && S.i === b.dataset.r; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
  $('#mn').classList.toggle('q', !!sel || S.none);   // 휴대폰에서는 찾은 결과가 바로 보이게 산업 단추를 접는다
  let g = '';
- $('#map').innerHTML = S.none ? '<p class="lead">맵에 배치된 기업 중에 없습니다.</p>' : sel || S.i === '*' ? mcomp(sel) : chain().filter(c => !S.i || S.i === c.id).map(c => (S.o === 'def' && g !== c.g ? `<h2 class="pg">${esc(g = c.g)}</h2>` : '') + mone(c)).join(''); }
+ $('#map').innerHTML = S.none ? '<p class="lead">밸류체인에 배치된 기업 중에 없습니다.</p>' : sel || S.i === '*' ? mcomp(sel) : chain().filter(c => !S.i || S.i === c.id).map(c => (S.o === 'def' && g !== c.g ? `<h2 class="pg">${esc(g = c.g)}</h2>` : '') + mone(c)).join(''); }
 function pick(k){ S.none = false; S.sel = S.sel === k ? null : k; $('#q').value = S.sel ? IX[k].n : ''; draw(); }
 document.addEventListener('click', e => { const b = e.target.closest('#mv [data-r],#mv [data-f],#mv [data-x]'); if (!b) return; const d = b.dataset, far = b.closest('#map');
  if (d.f) { pick(d.f); scrollTo(0, 0); } else if ('x' in d) pick(S.sel); else { S.i = d.r; S.sel = null; S.none = false; $('#q').value = ''; draw(); if (far) $('#mn').scrollIntoView(); } });
@@ -4698,7 +4698,7 @@ function pdraw(){
  $('#pi').value = Q.i || '';
  document.querySelectorAll('[data-pt]').forEach(b => { const on = (Q.t || '') === b.dataset.pt; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
  const F = $('#pf'); F.hidden = !Q.c; const lb = $('#plg'), lo = Q.c === 'LG전자'; lb.textContent = `LG전자 협력 ${PA.filter(k => k.cs.includes('LG전자')).length}건 모아 보기`; lb.classList.toggle('on', lo); lb.setAttribute('aria-pressed', lo);
- if (Q.c) F.innerHTML = `<b class="n">${esc(Q.c)}</b>산업 ${new Set(L.map(k => k.c)).size}개, 협력 사례 ${L.length}건 <button class="pill" data-pc="" style="background:var(--soft);margin-left:8px;padding:3px 12px">선택 해제</button> <button class="pill" data-co="${esc(Q.c)}" style="background:var(--soft);padding:3px 12px">기업 종합 보기</button>${IX['c:' + Q.c] ? ` <button class="pill" data-pg="${esc(Q.c)}" style="background:var(--soft);padding:3px 12px">밸류체인 맵에서 위치 보기</button>` : ''}`;
+ if (Q.c) F.innerHTML = `<b class="n">${esc(Q.c)}</b>산업 ${new Set(L.map(k => k.c)).size}개, 협력 사례 ${L.length}건 <button class="pill" data-pc="" style="background:var(--soft);margin-left:8px;padding:3px 12px">선택 해제</button> <button class="pill" data-co="${esc(Q.c)}" style="background:var(--soft);padding:3px 12px">기업 종합 보기</button>${IX['c:' + Q.c] ? ` <button class="pill" data-pg="${esc(Q.c)}" style="background:var(--soft);padding:3px 12px">밸류체인에서 위치 보기</button>` : ''}`;
  const h = D.chains.length / 2, dn = [0,1,2].map(i => PA.filter(k => dir(k) === i).length), full = !Q.t && !Q.c && !Q.i;
  const tb = cs => `<table><thead><tr><th>산업</th>${Object.values(PT).map(v => `<th>${v[0]}</th>`).join('')}</tr></thead><tbody>${cs.map(c => `<tr><td><button data-pj="${c.id}">${esc(c.n)}</button></td>${Object.keys(PT).map(t => { const n = c.p.k.filter(k => k[0] === t).length; return `<td${n ? ` aria-label="${n}건"` : ''}>${`<i class="dot" style="background:${PT[t][1]}"></i>`.repeat(n)}</td>`; }).join('')}</tr>`).join('')}</tbody></table>`;
  $('#ps').hidden = !full;
@@ -4757,9 +4757,9 @@ function dco(n0){ const n = an(n0), at = all.filter(a => a.s.co.some(x => an(x.n
  all.forEach(({s}) => { if (s.m) s.m[2].forEach(r => { if (an(r[0]) === n && !seen.has(r[0])) { seen.add(r[0]); M.push(dnum('영업이익률(연간)', mgn(r[2]), '회사 전체, 2025 회계연도')); } }); });
  Object.values(D.f).forEach(f => { if (an(f[0]) === n || f[0].startsWith(n + ' ')) M.push(dnum(esc(f[2]) + (f[0] === n ? '' : ` · ${esc(f[0])}`), pct(f[1]), esc(f[3] + ' 회사 발표' + (f[4] ? ', ' + f[4] : '')))); });
  const o = Object.keys(AL).filter(k => AL[k] === n), sd = U[0] ? U[0].d : '';
- return {k:'기업 종합 보기', t:n, d:[sd, o.length ? `다른 표기 포함: ${o.join(', ')}` : ''].filter(Boolean).join(' · '), b:`<div class="dk">${dnum('밸류체인 위치', at.length ? at.length + '개 단계' : '없음', at.length ? `산업 ${new Set(at.map(a => a.c)).size}개` : '맵의 주요 기업에는 없음')}${dnum('기업 협력', P.length + '건', `협력 상대 ${pw.length}곳`)}${dnum('투자 계획', V.length + '건', '기업이 공개한 계획')}${M.join('')}</div>${NOTE}
+ return {k:'기업 종합 보기', t:n, d:[sd, o.length ? `다른 표기 포함: ${o.join(', ')}` : ''].filter(Boolean).join(' · '), b:`<div class="dk">${dnum('밸류체인 위치', at.length ? at.length + '개 단계' : '없음', at.length ? `산업 ${new Set(at.map(a => a.c)).size}개` : '밸류체인의 주요 기업에는 없음')}${dnum('기업 협력', P.length + '건', `협력 상대 ${pw.length}곳`)}${dnum('투자 계획', V.length + '건', '기업이 공개한 계획')}${M.join('')}</div>${NOTE}
  ${GR.filter(g => an(g.co) === n).map(g => `<button type="button" class="pill gvl" data-vg="${g.id}">성장 전략 보기: ${esc(g.b)}</button>`).join('')}
- ${dsec('밸류체인 위치', at.length, '개 단계', `<div class="dp">${at.map(a => `<button type="button" class="ch" data-sg="${a.c.id}.${a.i}">${pst(a.c, a.i)}</button>`).join('')}</div>`, '맵의 주요 기업에는 들어 있지 않습니다.')}
+ ${dsec('밸류체인 위치', at.length, '개 단계', `<div class="dp">${at.map(a => `<button type="button" class="ch" data-sg="${a.c.id}.${a.i}">${pst(a.c, a.i)}</button>`).join('')}</div>`, '밸류체인의 주요 기업에는 들어 있지 않습니다.')}
  ${dsec('투자 계획', V.length, '건', dls(V.map(k => dva(k, n))), '실은 투자 계획이 없습니다.')}
  ${U.length ? dsec('받은 투자', U.length, '건', dls(U.map(k => dua(k, n))), '') : ''}
  ${X.length ? dsec('이어진 핵심 기술', X.length, '개', `<div class="dp">${X.map(r => `<button type="button" class="xt" data-xt="${r}">${esc(xn(r).k.n)}</button>`).join('')}</div>`, '') : ''}
